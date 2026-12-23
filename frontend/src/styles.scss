@@ -529,7 +529,42 @@ input::placeholder {
 }
 
 input[type="search"]::-webkit-search-cancel-button {
-  cursor: pointer;
+  appearance: none;
+}
+
+.search-field {
+  position: relative;
+  width: min(360px, 100%);
+  min-width: 0;
+}
+
+.search-field input {
+  width: 100%;
+  margin-bottom: 0;
+  padding-right: 42px;
+}
+
+.search-clear {
+  position: absolute;
+  top: 50%;
+  right: 5px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  color: var(--muted);
+  transform: translateY(-50%);
+}
+
+.search-clear:hover {
+  background: var(--raised);
+  color: var(--text);
+}
+
+dialog .search-field {
+  width: 100%;
+  margin-bottom: 10px;
 }
 
 .grid {
@@ -707,7 +742,7 @@ a.entry:hover h2 {
     flex-basis: 55%;
   }
 
-  .tools input {
+  .tools .search-field {
     flex: 1;
     min-width: min(180px, 100%);
   }

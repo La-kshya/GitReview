@@ -2,8 +2,14 @@
   <a class="back" [routerLink]="api.prefix + '/repositories'"><i>arrow_back</i> Repositories</a>
   <h1>Open pull requests</h1>
   <div class="actions tools">
-    <input type="search" #search aria-label="Filter pull requests" placeholder="Search title, author or number..."
-      (input)="query.set(search.value)">
+    <div class="search-field">
+      <input type="search" #search aria-label="Filter pull requests" placeholder="Search title, author or number..."
+        [value]="query()" (input)="query.set(search.value)" (search)="query.set(search.value)">
+      @if (query()) {
+      <button type="button" class="search-clear" aria-label="Clear pull request search"
+        (click)="query.set(''); search.value = ''; search.focus()"><i aria-hidden="true">close</i></button>
+      }
+    </div>
     <mat-select
       class="dropdown-control sort-dropdown"
       panelClass="dropdown-option-panel"

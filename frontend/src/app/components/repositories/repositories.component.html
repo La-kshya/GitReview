@@ -3,8 +3,14 @@
   <h1>Repositories</h1>
   <p>Choose a repository to explore its open pull requests.</p>
   <div class="actions tools">
-    <input #search type="search" placeholder="Search repositories..." aria-label="Search repositories"
-      (input)="query.set(search.value)">
+    <div class="search-field">
+      <input #search type="search" placeholder="Search repositories..." aria-label="Search repositories"
+        [value]="query()" (input)="query.set(search.value)" (search)="query.set(search.value)">
+      @if (query()) {
+      <button type="button" class="search-clear" aria-label="Clear repository search"
+        (click)="query.set(''); search.value = ''; search.focus()"><i aria-hidden="true">close</i></button>
+      }
+    </div>
     <span class="spacer"></span>
     <button class="icon" aria-label="Grid view" [attr.aria-pressed]="!list()"
       (click)="list.set(false)"><i>grid_view</i></button>

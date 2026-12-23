@@ -52,8 +52,14 @@
   </nav>
   <dialog #palette (click)="$event.target === palette && palette.close()" aria-label="Command menu">
     <div class="panel">
-      <input #search autofocus type="search" placeholder="Jump to..." aria-label="Find a page"
-        (input)="query.set(search.value)" (search)="query.set(search.value)" (keydown.enter)="jump()">
+      <div class="search-field">
+        <input #search autofocus type="search" placeholder="Jump to..." aria-label="Find a page"
+          [value]="query()" (input)="query.set(search.value)" (search)="query.set(search.value)" (keydown.enter)="jump()">
+        @if (query()) {
+        <button type="button" class="search-clear" aria-label="Clear page search"
+          (click)="query.set(''); search.value = ''; search.focus()"><i aria-hidden="true">close</i></button>
+        }
+      </div>
       @for (item of matches(); track item.path) {
       <a class="row" [routerLink]="prefix() + item.path" (click)="palette.close()"><i>{{ item.icon }}</i>{{ item.name
         }}</a>
