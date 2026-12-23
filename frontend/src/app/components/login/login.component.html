@@ -1,0 +1,50 @@
+<main class="landing">
+  <section class="hero">
+    <div>
+      <div class="eyebrow"><span class="dot"></span> AI-powered pull request reviews</div>
+      <h1>Catch more.<br><em>Ship smarter.</em></h1>
+      <p>Turn GitHub pull requests into clear, actionable feedback on code quality, security, and testing.</p>
+      <div class="actions">
+        <button class="btn primary" (click)="login()" [disabled]="loading()">
+          <i aria-hidden="true">code</i>{{ loading() ? 'Connecting...' : 'Continue with GitHub' }}
+        </button>
+        <a class="btn" routerLink="/demo/repositories"><i aria-hidden="true">play_arrow</i>Live demo</a>
+      </div>
+      @if (error()) { <p class="error-banner" role="alert">{{ error() }}</p> }
+      <small>No sign-in needed for the demo.</small>
+    </div>
+    <div class="stage">
+      <div class="editor">
+        <div class="row"><b class="lights"></b><span class="spacer"></span>src/cart.ts<span
+            class="spacer"></span><i>more_horiz</i></div>
+        <div class="sample">
+          <div>12 &nbsp; <b>function</b> total(price, discount) {{ '{' }}</div>
+          <div class="minus">13 - &nbsp;return price;</div>
+          <div class="plus">13 + &nbsp;const rate = discount / 100;</div>
+          <div class="plus">14 + &nbsp;return price * (1 - rate);</div>
+          <div>15 &nbsp; {{ '}' }}</div>
+        </div>
+        <a class="annotation" routerLink="/demo/prs/orbit-web-0">
+          <div class="row"><i>auto_awesome</i><strong>GitReview AI</strong><span class="spacer"></span><span
+              class="badge MEDIUM">Medium</span></div>
+          <p>Check the discount range to avoid negative totals.</p>
+          <strong>Explore the review &rarr;</strong>
+        </a>
+      </div>
+    </div>
+  </section>
+  <section class="features">
+    <div><i>verified_user</i>
+      <h2>Security findings</h2>
+      <p>Spot risks before they reach production.</p>
+    </div>
+    <div><i>account_tree</i>
+      <h2>Code quality</h2>
+      <p>See feedback alongside the changed lines.</p>
+    </div>
+    <div><i>science</i>
+      <h2>Test recommendations</h2>
+      <p>Find edge cases worth covering next.</p>
+    </div>
+  </section>
+</main>

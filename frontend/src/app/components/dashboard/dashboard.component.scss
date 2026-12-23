@@ -1,0 +1,8 @@
+
+    strong {display:block;font-size:36px;margin-top:12px}
+    .bars {display:flex;align-items:end;height:118px;gap:6px;margin:12px 0}
+    .bars a {flex:1;max-width:40px;min-height:3px;border-radius:5px 5px 0 0;background:linear-gradient(var(--accent),#7552da)}
+    .bars a:hover {background:var(--cyan)}
+    .risk {display:grid;grid-template-columns:76px 1fr 22px;gap:10px;align-items:center;margin-top:20px;font:12px monospace}
+    progress {accent-color:currentColor;width:100%}
+  

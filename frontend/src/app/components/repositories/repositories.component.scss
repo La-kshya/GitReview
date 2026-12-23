@@ -1,0 +1,9 @@
+
+    .repo {display:grid;gap:22px;transition:border-color .2s,transform .2s}
+    .repo:hover,.repo:focus-within {border-color:var(--accent);transform:translateY(-2px)}
+    .repo h2 {margin-bottom:5px}
+    .repo > .row {color:var(--muted)}
+    .repo .actions {border-top:1px solid var(--line);padding-top:16px}
+    .list {grid-template-columns:1fr}
+    @media(min-width:1000px){.list .repo{grid-template-columns:130px 2fr 1fr auto;align-items:center}.list .actions{border:0;padding:0}}
+  

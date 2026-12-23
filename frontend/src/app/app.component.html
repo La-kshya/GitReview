@@ -1,0 +1,68 @@
+@let user = user$ | async;
+@let workspace = demo() || !!user;
+<div [class.workspace]="workspace" [class.compact]="compact()">
+  <header class="app-toolbar">
+    @if (workspace) {
+    <button class="icon collapse" aria-label="Toggle sidebar" (click)="compact.set(!compact())">
+      <i>menu</i>
+    </button>
+    }
+    <a class="brand" [routerLink]="workspace ? prefix() + '/repositories' : '/login'">
+      <svg viewBox="0 0 32 32" aria-hidden="true" width="34" height="34">
+        <rect width="32" height="32" rx="9" fill="#7953ec" />
+        <path d="M10 8v16m0-5c0-6 12-1 12-10" fill="none" stroke="white" stroke-width="2.3" />
+        <g fill="white">
+          <circle cx="10" cy="8" r="3" />
+          <circle cx="22" cy="9" r="3" />
+          <circle cx="10" cy="24" r="3" />
+        </g>
+      </svg>GitReview <span>AI</span>
+    </a>
+    <span class="spacer"></span>
+    @if (workspace) {
+    <button class="command" aria-label="Open command menu" (click)="openMenu()"><i>search</i><kbd>Ctrl K</kbd></button>
+    }
+    <button class="icon" aria-label="Toggle light and dark theme" (click)="toggleTheme()">
+      <i>{{ light() ? 'dark_mode' : 'light_mode' }}</i>
+    </button>
+    @if (demo()) {
+    <a class="btn" routerLink="/login">Exit demo</a>
+    } @else if (user) {
+    <button class="profile-button" [matMenuTriggerFor]="profileMenu"
+      [attr.aria-label]="'Account menu for ' + user.login">
+      @if (user.avatarUrl && !avatarFailed()) {
+      <img class="avatar" [src]="user.avatarUrl" alt="" (error)="avatarFailed.set(true)">
+      } @else { <i class="avatar-fallback">account_circle</i> }
+      <span>{{ user.login }}</span><i>expand_more</i>
+    </button>
+    <mat-menu #profileMenu="matMenu" class="account-menu" xPosition="before">
+      <div class="account-label"><small>Signed in as</small><strong>{{ user.login }}</strong></div>
+      <button mat-menu-item (click)="logout()" [disabled]="loggingOut()">
+        <span class="row"><i aria-hidden="true">logout</i>{{ loggingOut() ? 'Logging out...' : 'Log out' }}</span>
+      </button>
+    </mat-menu>
+    }
+  </header>
+  @if (workspace) {
+  <nav class="rail" aria-label="Workspace">
+    @for (item of links; track item.path) {
+    <a [routerLink]="prefix() + item.path" routerLinkActive="active" ariaCurrentWhenActive="page"
+      [attr.aria-label]="item.name" [title]="item.name"><i>{{ item.icon }}</i><span>{{ item.name }}</span></a>
+    }
+  </nav>
+  <dialog #palette (click)="$event.target === palette && palette.close()" aria-label="Command menu">
+    <div class="panel">
+      <input #search autofocus type="search" placeholder="Jump to..." aria-label="Find a page"
+        (input)="query.set(search.value)" (keydown.enter)="jump()">
+      @for (item of matches(); track item.path) {
+      <a class="row" [routerLink]="prefix() + item.path" (click)="palette.close()"><i>{{ item.icon }}</i>{{ item.name
+        }}</a>
+      } @empty { <p>No pages found</p> }
+    </div>
+  </dialog>
+  }
+  <div class="content">
+    @if (demo()) { <div class="demo">Interactive demo &middot; Sample data only</div> }
+    <router-outlet />
+  </div>
+</div>

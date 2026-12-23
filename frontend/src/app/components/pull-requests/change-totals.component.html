@@ -1,0 +1,4 @@
+@if (totals(); as pr) {
+{{ pr.changed_files }} {{ pr.changed_files === 1 ? 'file' : 'files' }}
+<span class="LOW">+{{ pr.additions }}</span> <span class="HIGH">-{{ pr.deletions }}</span>
+} @else { {{ failed() ? 'Changes unavailable' : 'Loading changes...' }} }

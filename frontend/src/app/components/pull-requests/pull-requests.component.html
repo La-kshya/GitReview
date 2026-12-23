@@ -1,0 +1,36 @@
+<main class="page">
+  <a class="back" [routerLink]="api.prefix + '/repositories'"><i>arrow_back</i> Repositories</a>
+  <h1>Open pull requests</h1>
+  <div class="actions tools">
+    <input type="search" #search aria-label="Filter pull requests" placeholder="Search title, author or number..."
+      (input)="query.set(search.value)">
+    <select #sort aria-label="Sort pull requests" (change)="order.set(sort.value)">
+      <option value="latest">Recently updated</option>
+      <option value="number">Highest number</option>
+      <option value="author">Author A-Z</option>
+    </select>
+  </div>
+  @if (error()) { <p role="alert" class="error-banner">Unable to load pull requests.</p> }
+  @else if (!pulls()) { <div role="status" class="loading">Syncing pull requests...</div> }
+  @else {
+  @for (pr of filtered(); track pr.id) {
+  <article class="panel entry">
+    @if (pr.author_avatar) {
+    <img class="avatar" [src]="pr.author_avatar" alt="" #avatar (error)="avatar.hidden = true">
+    } @else { <i aria-hidden="true" class="tile">call_merge</i> }
+    <div class="spacer">
+      <small>#{{ pr.number }} &middot; {{ pr.github_updated_at | date:'mediumDate' }}</small>
+      <h2>{{ pr.title }}</h2>
+      @if (pr.head_ref && pr.base_ref) { <code>{{ pr.head_ref }} &rarr; {{ pr.base_ref }}</code><br> }
+      <small>{{ pr.author_login }} &middot;
+        @defer (on viewport) {
+        <app-change-totals [pull]="pr" />
+        } @placeholder { <span>Loading changes...</span> }
+      </small>
+    </div>
+    <a class="btn primary" [routerLink]="api.prefix + '/prs/' + pr.id">Review <i
+        aria-hidden="true">arrow_forward</i></a>
+  </article>
+  } @empty { <p>{{ pulls()?.length ? 'No matches.' : 'This repository has no open pull requests.' }}</p> }
+  }
+</main>

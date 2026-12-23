@@ -1,0 +1,25 @@
+
+    .summary {margin-top:32px;display:flex;align-items:center;gap:28px;background:linear-gradient(115deg,#8658fa20,transparent),var(--panel)}
+    .summary h2 {font-size:24px;margin:12px 0}
+    .gauge {width:112px;flex:none;display:grid;place-items:center;font-size:34px}
+    .gauge > * {grid-area:1/1}
+    svg {width:100%;transform:rotate(-90deg);fill:none;stroke-width:7;stroke-linecap:round}
+    .arc {animation:draw .8s ease-out}
+    @keyframes draw {from {stroke-dashoffset:100}}
+    .block {margin-top:16px}
+    .block h2 {margin-bottom:14px}
+    details {border-top:1px solid var(--line);padding:16px 0}
+    summary {cursor:pointer;font-weight:600}
+    .description {white-space:pre-wrap}
+    .file-diff {margin-top:20px;padding:0;overflow:hidden}
+    .file-diff h2 {padding:14px 18px;background:var(--raised);border-bottom:1px solid var(--line)}
+    .file-diff i {color:var(--accent)}
+    .file-diff code {font-weight:600;line-height:1.5;min-width:0}
+    .diff:focus-visible {outline-offset:-3px}
+    .diff {overflow:auto;max-height:70vh;padding:12px 0;font:13px/1.9 monospace}
+    .diff > div {white-space:pre;width:max-content;min-width:100%;padding-right:18px}
+    .diff span {display:inline-block;width:60px;text-align:right;padding-right:12px;color:var(--muted)}
+    .hunk {color:var(--cyan)}
+    aside {padding:16px;background:var(--raised);border-left:3px solid var(--accent)}
+    @media(max-width:580px){.summary{flex-direction:column;align-items:start}}
+  

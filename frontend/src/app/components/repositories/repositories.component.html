@@ -1,0 +1,42 @@
+<main class="page">
+  <div class="eyebrow">Workspace</div>
+  <h1>Repositories</h1>
+  <p>Choose a repository to explore its open pull requests.</p>
+  <div class="actions tools">
+    <input #search type="search" placeholder="Search repositories..." aria-label="Search repositories"
+      (input)="query.set(search.value)">
+    <span class="spacer"></span>
+    <button class="icon" aria-label="Grid view" [attr.aria-pressed]="!list()"
+      (click)="list.set(false)"><i>grid_view</i></button>
+    <button class="icon" aria-label="List view" [attr.aria-pressed]="list()"
+      (click)="list.set(true)"><i>view_list</i></button>
+  </div>
+  @if (error()) { <p role="alert" class="error-banner">Unable to load repositories from GitHub.</p> }
+  @else if (!repositories()) { <div class="loading" role="status">Syncing repositories...</div> }
+  @else {
+  <section class="grid" [class.list]="list()" aria-label="Connected repositories">
+    @for (repo of filtered(); track repo.id) {
+    <article class="panel repo">
+      <div class="row"><i class="tile">folder_open</i><span class="spacer"></span>
+        <span class="badge">{{ repo.is_private ? 'Private' : 'Public' }}</span>
+      </div>
+      <div>
+        <h2>{{ repo.name }}</h2><small>{{ repo.full_name }}</small>
+      </div>
+      <div class="row"><i aria-hidden="true">call_split</i><code>{{ repo.default_branch }}</code>
+        @if (repo.language) { <small>&middot; {{ repo.language }}</small> }
+      </div>
+      <div class="actions">
+        @if (repo.html_url) {
+        <a class="row" [href]="repo.html_url" target="_blank" rel="noopener">GitHub <i>open_in_new</i></a>
+        }
+        <span class="spacer"></span>
+        <a class="btn" [routerLink]="[repo.id, 'prs']" [attr.aria-label]="'View pull requests for ' + repo.full_name">
+          View PRs <i>arrow_forward</i>
+        </a>
+      </div>
+    </article>
+    } @empty { <p>{{ repositories()?.length ? 'No matching repositories.' : 'No accessible repositories found.' }}</p> }
+  </section>
+  }
+</main>

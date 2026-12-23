@@ -1,0 +1,12 @@
+process.env.NODE_ENV = 'test';
+process.env.DATABASE_URL = 'postgresql://test:test@localhost:5432/test';
+process.env.JWT_SECRET = 'test-secret-that-is-at-least-32-characters';
+process.env.DATA_ENCRYPTION_KEY = '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef';
+process.env.GITHUB_CLIENT_ID = 'test-client';
+process.env.GITHUB_CLIENT_SECRET = 'test-secret';
+process.env.GITHUB_INSTANCE_URL = 'https://github.com';
+process.env.GITHUB_CALLBACK_URL = 'http://localhost:3000/api/auth/github/callback';
+process.env.FRONTEND_URL = 'http://localhost:4200';
+process.env.OPENAI_API_KEY = 'test-openai-key';
+process.env.OPENAI_MODEL = 'test-model';
+process.env.OPENAI_BASE_URL = 'https://api.openai.com/v1';

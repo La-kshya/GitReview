@@ -1,0 +1,51 @@
+<main class="page">
+  <div class="eyebrow">Workspace</div>
+  <h1>{{ history ? 'Review history' : 'Dashboard' }}</h1>
+  <p>Based on your latest 50 reviews. Select a pull request to review its current changes.</p>
+  @if (error()) { <p role="alert" class="error-banner">Unable to load review history.</p> }
+  @else if (!reviews()) { <div class="loading" role="status">Loading reviews...</div> }
+  @else if (!reviews()?.length) {
+  <div class="panel">
+    <h2>No reviews yet</h2><a class="back" [routerLink]="api.prefix + '/repositories'">Browse repositories &rarr;</a>
+  </div>
+  } @else {
+  @if (!history) {
+  <section class="grid tools">
+    <article class="panel"><small>Reviews</small><strong>{{ reviews()?.length }}</strong></article>
+    <article class="panel"><small>Average score</small><strong>{{ average() }}<small> / 100</small></strong></article>
+    <article class="panel"><small>Ready to merge</small><strong class="LOW">{{ ready() }}</strong></article>
+  </section>
+  <section class="grid">
+    <article class="panel">
+      <h2>Review scores</h2>
+      <div class="bars">
+        @for (review of chart(); track review.id) {
+        <a [routerLink]="api.prefix + '/prs/' + review.pull_request_id" [style.height.%]="review.score"
+          [title]="review.title + ': ' + review.score" [attr.aria-label]="review.title + ': ' + review.score"></a>
+        }
+      </div><small>Oldest &rarr; newest (up to 14)</small>
+    </article>
+    <article class="panel">
+      <h2>Risk distribution</h2>
+      @for (risk of risks(); track risk.level) {
+      <div class="risk" [class]="risk.level">{{ risk.level }}<progress [value]="risk.count"
+          [max]="reviews()?.length ?? 1" [attr.aria-label]="risk.level"></progress>{{ risk.count }}</div>
+      }
+    </article>
+  </section>
+  <div class="actions tools">
+    <h2>Recent reviews</h2><span class="spacer"></span><a class="back" [routerLink]="api.prefix + '/history'">View all
+      &rarr;</a>
+  </div>
+  }
+  @for (item of rows(); track item.id) {
+  <a class="panel entry" [routerLink]="api.prefix + '/prs/' + item.pull_request_id">
+    <b class="tile">{{ item.score }}</b>
+    <div class="spacer">
+      <h2>{{ item.title }}</h2>
+      <small>{{ item.repository_full_name }} #{{ item.number }} &middot; {{ item.created_at | date:'medium' }}</small>
+    </div><span class="badge" [class]="item.risk_level">{{ item.risk_level }}</span><i>chevron_right</i>
+  </a>
+  }
+  }
+</main>
