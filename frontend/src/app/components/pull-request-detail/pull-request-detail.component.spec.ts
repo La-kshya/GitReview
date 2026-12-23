@@ -1,7 +1,7 @@
-import { annotatedDiff } from './pull-request-detail.component';
+import { DiffService } from '../../shared/services/diff.service';
 
 it('matches notes by new line and file across deletions and hunk boundaries', () => {
-    const lines = annotatedDiff({
+    const lines = new DiffService().annotatedDiff({
         id: 'review', score: 85, merge_ready: false, risk_level: 'MEDIUM', summary: 'Test',
         suggestions: [], test_recommendations: [],
         findings: [{

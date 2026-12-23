@@ -1,52 +1,20 @@
 import { Component, computed, inject, signal } from '@angular/core';
+import { MatSelectModule } from '@angular/material/select';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ApiService } from '../../shared/services/api.service';
+import { DiffService } from '../../shared/services/diff.service';
 import type { PullRequest, Review } from '../../shared/interfaces/models';
-
-export function annotatedDiff(review: Review, diff = review.diff) {
-    let file = '';
-    let line = 0;
-    return diff?.split(/\r?\n/).map(text => {
-        const hunk = /^@@ -\d+(?:,\d+)? \+(\d+)/.exec(text);
-        if (text.startsWith('diff --git ')) {
-            file = '';
-            line = 0;
-        } else if (!line && text.startsWith('+++ b/')) {
-            file = text.slice(6).trimEnd();
-        } else if (hunk) {
-            line = Number(hunk[1]);
-        }
-        const number = line && /^[+ ]/.test(text) ? line++ : undefined;
-        return {
-            text, number,
-            style: hunk ? 'hunk' : !line ? '' : text.startsWith('+') ? 'plus' : text.startsWith('-') ? 'minus' : '',
-            notes: number && file ? review.findings.filter(note => note.file === file && note.line === number) : []
-        };
-    });
-}
-
-function fileDiffs(review: Review) {
-    if (!review.diff) return [];
-    return review.diff.split(/\r?\n(?=diff --git )/).map(diff => {
-        const header = diff.split(/^@@ /m, 1)[0];
-        const path = /^\+\+\+ b\/(.+)$/m.exec(header)?.[1]
-            ?? /^(?:rename|copy) to (.+)$/m.exec(header)?.[1]
-            ?? /^--- a\/(.+)$/m.exec(header)?.[1]
-            ?? /^diff --git .+ "?b\/(.+?)"?$/m.exec(header)?.[1]
-            ?? 'File changes';
-        return { path: path.trimEnd(), lines: annotatedDiff(review, diff) };
-    });
-}
 
 @Component({
     selector: 'app-pull-request-detail',
-    imports: [RouterLink],
+    imports: [MatSelectModule, RouterLink],
     templateUrl: './pull-request-detail.component.html',
     styleUrl: './pull-request-detail.component.scss'
 })
 export class PullRequestDetailComponent {
     protected readonly api = inject(ApiService);
+    private readonly diff = inject(DiffService);
     private readonly snack = inject(MatSnackBar);
     protected readonly pullRequest = signal<PullRequest | null>(null);
     protected readonly result = signal<Review | null>(null);
@@ -62,7 +30,7 @@ export class PullRequestDetailComponent {
     ];
     protected readonly files = computed(() => {
         const review = this.result();
-        return review ? fileDiffs(review) : [];
+        return review ? this.diff.fileDiffs(review) : [];
     });
     constructor() {
         this.api.pullRequest(inject(ActivatedRoute).snapshot.paramMap.get('id')!).subscribe({

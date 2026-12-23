@@ -1,5 +1,6 @@
 import { DatePipe } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
+import { MatSelectModule } from '@angular/material/select';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ApiService } from '../../shared/services/api.service';
 import type { PullRequest } from '../../shared/interfaces/models';
@@ -7,7 +8,7 @@ import { ChangeTotalsComponent } from './change-totals.component';
 
 @Component({
     selector: 'app-pull-requests',
-    imports: [RouterLink, DatePipe, ChangeTotalsComponent],
+    imports: [MatSelectModule, RouterLink, DatePipe, ChangeTotalsComponent],
     templateUrl: './pull-requests.component.html'
 })
 export class PullRequestsComponent {

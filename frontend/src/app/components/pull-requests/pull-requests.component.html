@@ -4,11 +4,17 @@
   <div class="actions tools">
     <input type="search" #search aria-label="Filter pull requests" placeholder="Search title, author or number..."
       (input)="query.set(search.value)">
-    <select #sort aria-label="Sort pull requests" (change)="order.set(sort.value)">
-      <option value="latest">Recently updated</option>
-      <option value="number">Highest number</option>
-      <option value="author">Author A-Z</option>
-    </select>
+    <mat-select
+      class="dropdown-control sort-dropdown"
+      panelClass="dropdown-option-panel"
+      aria-label="Sort pull requests"
+      [value]="order()"
+      (selectionChange)="order.set($event.value)"
+    >
+      <mat-option value="latest">Recently updated</mat-option>
+      <mat-option value="number">Highest number</mat-option>
+      <mat-option value="author">Author A-Z</mat-option>
+    </mat-select>
   </div>
   @if (error()) { <p role="alert" class="error-banner">Unable to load pull requests.</p> }
   @else if (!pulls()) { <div role="status" class="loading">Syncing pull requests...</div> }

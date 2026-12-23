@@ -21,7 +21,8 @@
       <div class="bars">
         @for (review of chart(); track review.id) {
         <a [routerLink]="api.prefix + '/prs/' + review.pull_request_id" [style.height.%]="review.score"
-          [title]="review.title + ': ' + review.score" [attr.aria-label]="review.title + ': ' + review.score"></a>
+          [attr.data-tooltip]="review.title + ': ' + review.score"
+          [attr.aria-label]="review.title + ': ' + review.score"></a>
         }
       </div><small>Oldest &rarr; newest (up to 14)</small>
     </article>

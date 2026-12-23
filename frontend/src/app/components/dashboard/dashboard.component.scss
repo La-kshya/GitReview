@@ -1,8 +1,68 @@
+strong {
+  display: block;
+  font-size: 36px;
+  margin-top: 12px;
+}
 
-    strong {display:block;font-size:36px;margin-top:12px}
-    .bars {display:flex;align-items:end;height:118px;gap:6px;margin:12px 0}
-    .bars a {flex:1;max-width:40px;min-height:3px;border-radius:5px 5px 0 0;background:linear-gradient(var(--accent),#7552da)}
-    .bars a:hover {background:var(--cyan)}
-    .risk {display:grid;grid-template-columns:76px 1fr 22px;gap:10px;align-items:center;margin-top:20px;font:12px monospace}
-    progress {accent-color:currentColor;width:100%}
-  
+.bars {
+  display: flex;
+  align-items: end;
+  height: 118px;
+  gap: 6px;
+  margin: 12px 0;
+}
+
+.bars a {
+  position: relative;
+  flex: 1;
+  max-width: 40px;
+  min-height: 3px;
+  border-radius: 5px 5px 0 0;
+  background: linear-gradient(var(--accent), #7552da);
+}
+
+.bars a:hover {
+  background: var(--cyan);
+}
+
+.bars a[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  padding: 6px 9px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  box-shadow: 0 8px 24px #03031040;
+  color: var(--text);
+  font: 500 12px/1.4 Inter, "Segoe UI", Arial, sans-serif;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(-50%, 4px);
+  transition: opacity 0.15s, transform 0.15s, visibility 0.15s;
+}
+
+.bars a[data-tooltip]:hover::after,
+.bars a[data-tooltip]:focus-visible::after {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+.risk {
+  display: grid;
+  grid-template-columns: 76px 1fr 22px;
+  gap: 10px;
+  align-items: center;
+  margin-top: 20px;
+  font: 12px monospace;
+}
+
+progress {
+  accent-color: currentColor;
+  width: 100%;
+}

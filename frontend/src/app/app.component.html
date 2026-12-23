@@ -47,13 +47,13 @@
   <nav class="rail" aria-label="Workspace">
     @for (item of links; track item.path) {
     <a [routerLink]="prefix() + item.path" routerLinkActive="active" ariaCurrentWhenActive="page"
-      [attr.aria-label]="item.name" [title]="item.name"><i>{{ item.icon }}</i><span>{{ item.name }}</span></a>
+      [attr.aria-label]="item.name" [attr.data-tooltip]="item.name"><i>{{ item.icon }}</i><span>{{ item.name }}</span></a>
     }
   </nav>
   <dialog #palette (click)="$event.target === palette && palette.close()" aria-label="Command menu">
     <div class="panel">
       <input #search autofocus type="search" placeholder="Jump to..." aria-label="Find a page"
-        (input)="query.set(search.value)" (keydown.enter)="jump()">
+        (input)="query.set(search.value)" (search)="query.set(search.value)" (keydown.enter)="jump()">
       @for (item of matches(); track item.path) {
       <a class="row" [routerLink]="prefix() + item.path" (click)="palette.close()"><i>{{ item.icon }}</i>{{ item.name
         }}</a>
